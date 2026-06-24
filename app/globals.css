@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 33% 97%;
+    --foreground: 25 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 25 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 30% 12%;
+    --primary: 25 60% 22%;
+    --primary-foreground: 36 33% 97%;
+    --secondary: 34 35% 88%;
+    --secondary-foreground: 25 30% 18%;
+    --muted: 34 30% 92%;
+    --muted-foreground: 25 15% 40%;
+    --accent: 35 70% 55%;
+    --accent-foreground: 25 30% 12%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 36 33% 97%;
+    --border: 30 20% 86%;
+    --input: 30 20% 86%;
+    --ring: 25 60% 35%;
+    --radius: 0.75rem;
+    --chart-1: 25 60% 35%;
+    --chart-2: 35 70% 55%;
+    --chart-3: 25 30% 25%;
+    --chart-4: 34 35% 70%;
+    --chart-5: 15 50% 40%;
+  }
+
+  .dark {
+    --background: 25 25% 8%;
+    --foreground: 36 25% 92%;
+    --card: 25 22% 12%;
+    --card-foreground: 36 25% 92%;
+    --popover: 25 22% 12%;
+    --popover-foreground: 36 25% 92%;
+    --primary: 35 70% 60%;
+    --primary-foreground: 25 30% 10%;
+    --secondary: 25 18% 18%;
+    --secondary-foreground: 36 25% 92%;
+    --muted: 25 18% 16%;
+    --muted-foreground: 36 15% 65%;
+    --accent: 35 70% 55%;
+    --accent-foreground: 25 30% 10%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 36 25% 92%;
+    --border: 25 15% 22%;
+    --input: 25 15% 22%;
+    --ring: 35 70% 55%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.coffee-gradient {
+  background: linear-gradient(135deg, hsl(25 60% 22%) 0%, hsl(15 45% 18%) 50%, hsl(25 30% 12%) 100%);
+}
+
+.cream-gradient {
+  background: linear-gradient(180deg, hsl(36 50% 96%) 0%, hsl(34 35% 90%) 100%);
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--muted)); border-radius: 3px; }
+
+.fade-in { animation: fadeIn 0.35s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.recipe-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px -8px hsl(25 30% 12% / 0.18);
+}
+
+.prose-coffee h3 { @apply text-lg font-bold mt-3 mb-1; }
+.prose-coffee p { @apply my-2 leading-relaxed; }
+.prose-coffee ul { @apply list-disc pl-5 my-2; }
+.prose-coffee ol { @apply list-decimal pl-5 my-2; }
+.prose-coffee strong { @apply font-semibold; }
